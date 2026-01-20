@@ -1,4 +1,5 @@
-﻿using Hospital.Application.UseCases.CrearPaciente;
+﻿using Hospital.Application.DTOs;
+using Hospital.Application.UseCases.CrearPaciente;
 using Hospital.Infrastructure.Repositories;
 using Microsoft.AspNetCore.Mvc;
 
@@ -8,26 +9,23 @@ namespace Hospital.Api.Controllers
     [Route("api/pacientes")]
     public class PacientesController : ControllerBase
     {
-        [HttpPost]
-        public IActionResult CrearPaciente([FromBody] CrearPacienteRequest request)
-        {
-            var repo = new PacienteRepository();
-            var useCase = new CrearPacienteUseCase(repo);
+        private readonly CrearPacienteUseCase _useCase;
 
-            useCase.Ejecutar(
+        public PacientesController(CrearPacienteUseCase useCase)
+        {
+            _useCase = useCase;
+        }
+
+        [HttpPost]
+        public IActionResult Crear([FromBody] CrearPacienteRequest request)
+        {
+            _useCase.Ejecutar(
                 request.Nombre,
                 request.FechaNacimiento,
-                request.Documento
-            );
+                request.Documento);
 
             return Ok("Paciente creado correctamente");
         }
     }
 
-    public class CrearPacienteRequest
-    {
-        public string Nombre { get; set; }
-        public DateTime FechaNacimiento { get; set; }
-        public string Documento { get; set; }
-    }
 }
