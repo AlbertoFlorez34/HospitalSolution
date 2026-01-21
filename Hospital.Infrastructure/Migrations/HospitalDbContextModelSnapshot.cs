@@ -75,6 +75,36 @@ namespace Hospital.Infrastructure.Migrations
                     b.ToTable("Especialidades");
                 });
 
+            modelBuilder.Entity("Hospital.Domain.Entities.HistoriaClinica", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Diagnostico")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<Guid>("DoctorId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("Fecha")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Observaciones")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<Guid>("PacienteId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("HistoriasClinicas");
+                });
+
             modelBuilder.Entity("Hospital.Domain.Entities.Paciente", b =>
                 {
                     b.Property<Guid>("Id")

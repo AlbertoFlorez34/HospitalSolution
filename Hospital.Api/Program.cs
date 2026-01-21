@@ -1,6 +1,8 @@
 using Hospital.Application.Ports;
+using Hospital.Application.UseCases.ConsultarHistoriaClinica;
 using Hospital.Application.UseCases.CrearDoctor;
 using Hospital.Application.UseCases.CrearEspecialidad;
+using Hospital.Application.UseCases.CrearHistoriaClinica;
 using Hospital.Application.UseCases.CrearPaciente;
 using Hospital.Infrastructure.Persistence;
 using Hospital.Infrastructure.Repositories;
@@ -25,6 +27,12 @@ builder.Services.AddScoped<IEspecialidadRepository, EspecialidadRepository>();
 
 builder.Services.AddScoped<CrearDoctorUseCase>();
 builder.Services.AddScoped<CrearEspecialidadUseCase>();
+
+
+builder.Services.AddScoped<IHistoriaClinicaRepository, HistoriaClinicaRepository>();
+builder.Services.AddScoped<CrearHistoriaClinicaUseCase>();
+
+builder.Services.AddScoped<ConsultarHistoriaClinicaPorPacienteUseCase>();
 
 builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle

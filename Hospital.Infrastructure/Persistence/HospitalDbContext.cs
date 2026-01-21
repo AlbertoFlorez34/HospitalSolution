@@ -20,6 +20,8 @@ namespace Hospital.Infrastructure.Persistence
         public DbSet<Doctor> Doctores { get; set; }
         public DbSet<Especialidad> Especialidades { get; set; }
 
+        public DbSet<HistoriaClinica> HistoriasClinicas { get; set; }
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<Paciente>()
@@ -37,6 +39,20 @@ namespace Hospital.Infrastructure.Persistence
 
             modelBuilder.Entity<Especialidad>()
                 .HasKey(e => e.Id);
+
+            modelBuilder.Entity<HistoriaClinica>(entity =>
+            {
+                entity.HasKey(h => h.Id);
+
+                entity.Property(h => h.Diagnostico)
+                      .IsRequired()
+                      .HasMaxLength(500);
+
+                entity.Property(h => h.Observaciones)
+                      .HasMaxLength(1000);
+            });
+
+
         }
     }
 }
