@@ -17,6 +17,8 @@ namespace Hospital.Infrastructure.Persistence
 
         public DbSet<Paciente> Pacientes { get; set; }
         public DbSet<Cita> Citas { get; set; }
+        public DbSet<Doctor> Doctores { get; set; }
+        public DbSet<Especialidad> Especialidades { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -29,6 +31,12 @@ namespace Hospital.Infrastructure.Persistence
 
             modelBuilder.Entity<Cita>()
                 .HasKey(c => c.Id);
+
+            modelBuilder.Entity<Doctor>()
+                .HasKey(d => d.Id);
+
+            modelBuilder.Entity<Especialidad>()
+                .HasKey(e => e.Id);
         }
     }
 }

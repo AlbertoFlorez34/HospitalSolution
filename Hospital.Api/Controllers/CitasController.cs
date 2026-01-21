@@ -1,6 +1,5 @@
-﻿using Hospital.Application.DTOs;
+﻿using Hospital.Api.DTOs;
 using Hospital.Application.UseCases.CrearCita;
-using Hospital.Infrastructure.Repositories;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Hospital.Api.Controllers

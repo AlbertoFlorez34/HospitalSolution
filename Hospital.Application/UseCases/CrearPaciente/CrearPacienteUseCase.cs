@@ -19,11 +19,6 @@ namespace Hospital.Application.UseCases.CrearPaciente
 
         public void Ejecutar(string nombre, DateTime fechaNacimiento, string documento)
         {
-            var existente = _repository.ObtenerPorDocumento(documento);
-
-            if (existente != null)
-                throw new Exception("El paciente ya existe");
-
             var paciente = new Paciente(nombre, fechaNacimiento, documento);
             _repository.Crear(paciente);
         }
